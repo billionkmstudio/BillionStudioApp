@@ -92,7 +92,10 @@ p{margin:0}
 .contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
 .mail{font:600 clamp(20px,2.6vw,28px) Sora,sans-serif;color:#fff;word-break:break-all}
 footer{padding:32px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+footer .wrap{display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between}
+.flinks{display:flex;gap:20px;flex-wrap:wrap}
+.flinks a{white-space:nowrap}
+@media(max-width:600px){footer .wrap{flex-direction:column}}
 /* enquiry form */
 .enq{display:grid;gap:8px;padding:clamp(20px,3vw,32px);border-radius:20px;background:rgba(8,16,30,.85);border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .enq label,.enq legend{font-weight:600;font-size:15px}
