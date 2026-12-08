@@ -26,5 +26,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/drivez",
+      "destination": "/car-buddy",
+      "permanent": true
+    },
+    {
+      "source": "/drivez.html",
+      "destination": "/car-buddy",
+      "permanent": true
+    }
   ]
 }
