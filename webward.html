@@ -76,10 +76,7 @@ if(f){
     const r=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({subject:'New enquiry from billionstudio.app'},C.extra||{},d))});
     if(!r.ok)throw new Error(r.status);
    }else{
-    location.href='mailto:info@billionstudio.app?subject='+encodeURIComponent('Enquiry: '+(d.type||'project'))+'&body='+encodeURIComponent(d.name+'
-'+d.contact+'
-
-'+d.message);
+    location.href='mailto:info@billionstudio.app?subject='+encodeURIComponent('Enquiry: '+(d.type||'project'))+'&body='+encodeURIComponent([d.name,d.contact,'',d.message].join(String.fromCharCode(10)));
     btn.disabled=false;return;
    }
    f.reset();say('Thank you. We will get back to you soon.','多謝！我們會盡快回覆你。',true);
