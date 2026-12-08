@@ -80,7 +80,7 @@
 <form class="enq" id="enq" novalidate>
 <label for="f-name"><span class="en">Your name</span><span class="zh" lang="zh-Hant">你的名字</span></label><input id="f-name" name="name" autocomplete="name" required>
 <label for="f-contact"><span class="en">Email, phone or WhatsApp</span><span class="zh" lang="zh-Hant">電郵、電話或 WhatsApp</span></label><input id="f-contact" name="contact" autocomplete="email" required>
-<fieldset><legend><span class="en">What do you need?</span><span class="zh" lang="zh-Hant">你需要甚麼？</span></legend><div class="opts"><label class="opt"><input type="checkbox" name="type" value="Website"><span><span class="en">Website</span><span class="zh" lang="zh-Hant">網站</span></span></label><label class="opt"><input type="checkbox" name="type" value="Web app or tool"><span><span class="en">Web app or tool</span><span class="zh" lang="zh-Hant">網頁應用 / 工具</span></span></label><label class="opt"><input type="checkbox" name="type" value="AI feature"><span><span class="en">AI feature</span><span class="zh" lang="zh-Hant">AI 功能</span></span></label><label class="opt"><input type="checkbox" name="type" value="Security check"><span><span class="en">Security check</span><span class="zh" lang="zh-Hant">安全檢查</span></span></label><label class="opt"><input type="checkbox" name="type" value="Not sure yet"><span><span class="en">Not sure yet</span><span class="zh" lang="zh-Hant">未確定</span></span></label></div></fieldset>
+<fieldset><legend><span class="en">What do you need?</span><span class="zh" lang="zh-Hant">你需要甚麼？</span></legend><div class="opts"><label class="opt"><input type="radio" name="type" required value="Website"><span><span class="en">Website</span><span class="zh" lang="zh-Hant">網站</span></span></label><label class="opt"><input type="radio" name="type" required value="Web App or Tools"><span><span class="en">Web App or Tools</span><span class="zh" lang="zh-Hant">網頁應用 / 工具</span></span></label><label class="opt"><input type="radio" name="type" required value="AI Feature"><span><span class="en">AI Feature</span><span class="zh" lang="zh-Hant">AI 功能</span></span></label><label class="opt"><input type="radio" name="type" required value="Security Check"><span><span class="en">Security Check</span><span class="zh" lang="zh-Hant">安全檢查</span></span></label><label class="opt"><input type="radio" name="type" required value="Not Sure Yet"><span><span class="en">Not Sure Yet</span><span class="zh" lang="zh-Hant">未確定</span></span></label></div></fieldset>
 <label for="f-msg"><span class="en">Tell us a little about it</span><span class="zh" lang="zh-Hant">簡單描述一下</span> <span class="mute"><span class="en">(optional)</span><span class="zh" lang="zh-Hant">（選填）</span></span></label><textarea id="f-msg" name="message" rows="4"></textarea>
 <button class="btn pri" type="submit"><span class="en">Send enquiry</span><span class="zh" lang="zh-Hant">送出查詢</span></button>
 <p class="fmsg" id="fmsg" role="status" aria-live="polite"></p>
@@ -108,12 +108,13 @@ if(f){
  const say=(en,z,ok)=>{msg.textContent=zh()?z:en;msg.className='fmsg '+(ok?'ok':'err')};
  f.addEventListener('submit',async e=>{
   e.preventDefault();
-  const d={name:f.name.value.trim(),contact:f.contact.value.trim(),type:[...f.querySelectorAll('[name=type]:checked')].map(x=>x.value).join(', '),message:f.message.value.trim()};
+  const d={name:f.name.value.trim(),contact:f.contact.value.trim(),type:(f.querySelector('[name=type]:checked')||{}).value||'',message:f.message.value.trim()};
   if(!d.name||!d.contact){say('Please fill in your name and how to reach you.','請填寫名字及聯絡方法。');(d.name?f.contact:f.name).focus();return}
+  if(!d.type){say('Please choose what you need.','請選擇你需要甚麼。');f.querySelector('[name=type]').focus();return}
   const btn=f.querySelector('button');btn.disabled=true;
   try{
    if(C.mode==='google'&&C.endpoint){
-    const p=new URLSearchParams();for(const k in C.fields){if(d[k])p.append(C.fields[k],d[k])}
+    const p=new URLSearchParams();for(const k in C.fields){p.append(C.fields[k],d[k]||'-')}
     await fetch(C.endpoint,{method:'POST',mode:'no-cors',body:p});
    }else if(C.endpoint){
     const r=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({subject:'New enquiry from billionstudio.app'},C.extra||{},d))});
