@@ -64,21 +64,19 @@ if(f){
  const say=(en,z,ok)=>{msg.textContent=zh()?z:en;msg.className='fmsg '+(ok?'ok':'err')};
  f.addEventListener('submit',async e=>{
   e.preventDefault();
-  const d={name:f.name.value.trim(),contact:f.contact.value.trim(),type:[...f.querySelectorAll('[name=type]:checked')].map(x=>x.value).join(', '),message:f.message.value.trim()};
+  const d={name:f.name.value.trim(),contact:f.contact.value.trim(),type:(f.querySelector('[name=type]:checked')||{}).value||'',message:f.message.value.trim()};
   if(!d.name||!d.contact){say('Please fill in your name and how to reach you.','請填寫名字及聯絡方法。');(d.name?f.contact:f.name).focus();return}
+  if(!d.type){say('Please choose what you need.','請選擇你需要甚麼。');f.querySelector('[name=type]').focus();return}
   const btn=f.querySelector('button');btn.disabled=true;
   try{
    if(C.mode==='google'&&C.endpoint){
-    const p=new URLSearchParams();for(const k in C.fields){if(d[k])p.append(C.fields[k],d[k])}
+    const p=new URLSearchParams();for(const k in C.fields){p.append(C.fields[k],d[k]||'-')}
     await fetch(C.endpoint,{method:'POST',mode:'no-cors',body:p});
    }else if(C.endpoint){
     const r=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({subject:'New enquiry from billionstudio.app'},C.extra||{},d))});
     if(!r.ok)throw new Error(r.status);
    }else{
-    location.href='mailto:info@billionstudio.app?subject='+encodeURIComponent('Enquiry: '+(d.type||'project'))+'&body='+encodeURIComponent(d.name+'
-'+d.contact+'
-
-'+d.message);
+    location.href='mailto:info@billionstudio.app?subject='+encodeURIComponent('Enquiry: '+(d.type||'project'))+'&body='+encodeURIComponent([d.name,d.contact,'',d.message].join(String.fromCharCode(10)));
     btn.disabled=false;return;
    }
    f.reset();say('Thank you. We will get back to you soon.','多謝！我們會盡快回覆你。',true);
