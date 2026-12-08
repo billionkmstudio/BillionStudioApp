@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects (kept in step with vercel.json)
+/drivez /car-buddy 301
+/drivez.html /car-buddy 301
