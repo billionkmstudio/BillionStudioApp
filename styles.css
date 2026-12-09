@@ -77,7 +77,7 @@ p{margin:0}
 .card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
 .card h4{margin:0 0 4px;font:600 18px Sora,sans-serif}
 .card .t{font-size:14px;color:var(--c2,#c4cfdf);font-weight:600;margin-bottom:8px}
-.card p{font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.card p{font-size:14px;color:var(--mute)}
 .card .host{margin-top:10px;font-size:13px;color:var(--glow)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ee57a;box-shadow:0 0 8px #2ee57a;margin-right:6px;vertical-align:1px}
 /* principles */
@@ -112,6 +112,18 @@ footer .wrap{display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-bet
 .enq .btn{justify-content:center;margin-top:6px;cursor:pointer;color:#fff;font-size:16px}
 .enq .btn:disabled{opacity:.6}
 .fmsg{min-height:1.4em;font-size:15px}.fmsg.ok{color:#5ee69a}.fmsg.err{color:#ff8a8a}
+/* legal pages */
+.legal{max-width:780px}
+.legal h1{margin-top:22px}
+.legal .lede{color:#c4cfdf;margin-top:18px;font-size:17px}
+.legal section{margin-top:36px}
+.legal h2{font-size:22px;margin-bottom:12px}
+.legal p,.legal li{color:#c4cfdf}
+.legal p+p,.legal p+ul,.legal ul+p{margin-top:12px}
+.legal ul{padding-left:1.2em;margin:12px 0 0}
+.legal li{margin-bottom:8px}
+.legal a{color:var(--glow)}
+.legal strong{color:var(--ink)}
 /* product page */
 .crumb{font-size:14px;color:var(--mute);text-decoration:none}
 .crumb:hover{color:var(--ink)}
